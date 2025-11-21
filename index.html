@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy</title>
+    <link rel="shortcut icon" href="./img/imgi_1_logo.png">
+    
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/Style.css"> 
+</head>
+
+<body class="bg-black">
+
+    <div id="loading" class="position-fixed top-0 end-0 bottom-0 start-0 z-3 d-flex justify-content-center align-items-center bg-dark">
+        <i class="fa-solid fa-spinner fa-spin fa-5x text-warning"></i>
+    </div>
+
+    <div class="side-nav position-fixed top-0 bottom-0 d-flex">
+        <div class="side-nav-inner bg-dark text-white p-4 d-flex flex-column" style="width: 250px;">
+            <ul class="list-unstyled flex-grow-1 pt-5">
+                <li id="searchLink" class="py-2 cursor-pointer">Search</li>
+                <li id="categoriesLink" class="py-2 cursor-pointer">Categories</li>
+                <li id="areaLink" class="py-2 cursor-pointer">Area</li>
+                <li id="ingredientsLink" class="py-2 cursor-pointer">Ingredients</li>
+                <li id="contactUs" class="py-2 cursor-pointer">Contact Us</li>
+                <li id="theme" class="py-2 cursor-pointer mt-4">
+            </ul>
+            <div class="nav-footer mt-auto">
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook-f me-2 cursor-pointer"></i>
+                    <i class="fa-brands fa-twitter me-2 cursor-pointer"></i>
+                    <i class="fa-solid fa-globe cursor-pointer"></i>
+                </div>
+                <p class="mt-2 text-muted small">Copyright © 2019 All Rights Reserved.</p>
+            </div>
+        </div>
+        
+        <div class="menu-toggler bg-white d-flex flex-column justify-content-between py-3 px-2 align-items-center" style="width: 60px;">
+            <img src="./img/imgi_1_logo.png" alt="Logo" width="50" height="60">
+            <div class="menuIcon cursor-pointer">
+                <i id="openIcon" class="fa-solid fa-bars fa-xl"></i>
+                <i id="closeIcon" class="fa-solid fa-xmark fa-xl"></i>
+            </div>
+            <div class="menu-icons-bottom text-black small">
+                <i class="fa-solid fa-share-nodes d-block mb-2 cursor-pointer text-black"></i>
+                <i class="fa-solid fa-language cursor-pointer text-black"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container py-5 min-vh-100">
+        <div class="row g-4" id="data">
+            </div>
+    </div>
+
+    <section id="search">
+        <div class="container">
+            <div class="p-4 rounded-3 shadow">
+                <button id="closeSearch" class="btn btn-sm btn-danger float-end"><i class="fa-solid fa-xmark"></i> Close</button>
+                <h2 class="text-warning mb-4">Search Meals</h2>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Search by Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" maxlength="1" class="form-control" placeholder="Search by First Letter">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories">
+        <div class="container">
+            <div class="p-4 rounded-3 shadow">
+                <button id="closeCategories" class="btn btn-sm btn-danger float-end"><i class="fa-solid fa-xmark"></i> Close</button>
+                <h2 class="text-warning mb-4">Categories</h2>
+                <div class="row g-4" id="categoriesList">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="area">
+        <div class="container">
+            <div class="p-4 rounded-3 shadow">
+                <button id="closeArea" class="btn btn-sm btn-danger float-end"><i class="fa-solid fa-xmark"></i> Close</button>
+                <h2 class="text-warning mb-4">Areas / Countries</h2>
+                <div class="row g-4" id="areaList">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ingredients">
+        <div class="container">
+            <div class="p-4 rounded-3 shadow">
+                <button id="closeIngredients" class="btn btn-sm btn-danger float-end"><i class="fa-solid fa-xmark"></i> Close</button>
+                <h2 class="text-warning mb-4">Ingredients</h2>
+                <div class="row g-4" id="ingredientsList">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="p-4 rounded-3 shadow">
+                <button id="closeContact" class="btn btn-sm btn-danger float-end"><i class="fa-solid fa-xmark"></i> Close</button>
+                <h2 class="text-warning text-center mb-4">Contact Us</h2>
+                <div class="w-75 mx-auto py-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="uName" placeholder="Enter Your Name">
+                            <div id="nameWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Invalid Name. Only letters and spaces allowed.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" id="email" placeholder="Enter Your Email">
+                            <div id="emailWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Invalid Email. Ex: example@domain.com</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter Your Phone">
+                            <div id="phoneWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Invalid Phone Number.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="number" class="form-control" id="age" placeholder="Enter Your Age">
+                            <div id="ageWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Invalid Age. Must be between 1 and 200.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="password" class="form-control" id="password" placeholder="Enter Password">
+                            <div id="passwordWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Invalid Password. Min 8 chars, one number, and one letter.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="password" class="form-control" id="rePassword" placeholder="Re-enter Password">
+                            <div id="rePasswordWarning" class="alert alert-danger p-2 mt-2" style="display: none;">Passwords do not match.</div>
+                        </div>
+                    </div>
+                    <button id="submitBtn" class="btn btn-outline-danger px-4 mt-5 disabled">Submit</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="mealDetails" class="d-flex justify-content-center align-items-center">
+        <div class="container">
+            </div>
+    </section>
+    
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script> 
+    <script src="./js/all.min.js"></script>
+</body>
+
+</html>

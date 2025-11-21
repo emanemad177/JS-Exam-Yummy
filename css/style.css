@@ -1,0 +1,67 @@
+/* Custom Styles for Vanilla JS Transition and Side Nav */
+
+/* 1. Loading Screen */
+#loading {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 1000; /* Highest priority */
+}
+
+/* 2. Side Navigation Animation Setup */
+.side-nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 999; /* Below loading, above everything else */
+    transition: left 0.3s ease-in-out;
+}
+.side-nav-inner {
+    height: 100%;
+}
+.side-nav ul li {
+    position: relative; 
+    transition: top 0.3s ease-out;
+}
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* 3. Modal/Overlay Sections (Search, Categories, Contact, Meal Details) */
+#mealDetails, 
+#categories, 
+#area, 
+#ingredients, 
+#search, 
+#contact {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 990; /* High Z-index, below the nav */
+    background-color: rgba(0, 0, 0, 0.9); 
+    padding: 100px 20px;
+    overflow-y: auto; 
+    
+    /* Transition for Fading */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none; /* Disable interaction when hidden/fading */
+    display: none; /* Crucial: Must start hidden */
+}
+
+/* Enable clicks and set visibility when JS makes them active */
+#mealDetails[style*="opacity: 1"], 
+#categories[style*="opacity: 1"], 
+#area[style*="opacity: 1"], 
+#ingredients[style*="opacity: 1"], 
+#search[style*="opacity: 1"], 
+#contact[style*="opacity: 1"] {
+     pointer-events: auto; 
+}
+/* Style for the inner box within the overlay for better contrast */
+#mealDetails .container > div,
+#search .container > div, 
+#contact .container > div {
+    background-color: var(--bs-body-bg); 
+}
